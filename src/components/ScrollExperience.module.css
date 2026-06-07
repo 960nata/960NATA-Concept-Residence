@@ -1,0 +1,175 @@
+.scrollWrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  background-color: #050608;
+  color: var(--text-main);
+  -webkit-overflow-scrolling: touch;
+}
+
+.snapEnabled {
+  scroll-snap-type: y mandatory;
+}
+
+/* Fixed background video */
+.videoContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  background-color: #000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.videoBg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Light vignette overlay for readability */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 2;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
+
+/* Section 1: Fullscreen Hero */
+.heroSection {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.brand {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0.5rem 0;
+}
+
+.divider {
+  width: 80px;
+  height: 1.5px;
+  background-color: var(--accent-gold);
+  margin: 1.5rem 0;
+}
+
+.desc {
+  max-width: 600px;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  font-weight: 300;
+  color: #d1d5db;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+/* Scroll Prompt Indicator */
+.scrollPrompt {
+  position: absolute;
+  bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.scrollPrompt:hover {
+  opacity: 1;
+}
+
+.scrollText {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--accent-gold);
+}
+
+.scrollMouse {
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  position: relative;
+}
+
+.scrollWheel {
+  width: 4px;
+  height: 8px;
+  background: var(--accent-gold);
+  border-radius: 2px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollWheelAnim 1.6s infinite ease-in-out;
+}
+
+/* Section 2: Main Dashboard content wrapper (Slides up over video) */
+.contentContainer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background: transparent;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  opacity: 0; /* Hidden by default */
+  transform: translateY(40px); /* Pre-offset for slide-up entry */
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scrollWheelAnim {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 15px);
+  }
+}
